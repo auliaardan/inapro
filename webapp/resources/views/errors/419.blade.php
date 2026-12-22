@@ -1,0 +1,2 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page expired</title><link rel="stylesheet" href="{{ asset('css/app.css') }}"></head>
+<body><main class="page oops"><h1>This page expired</h1><p class="lead">Go back, reload the page and try again.</p><a class="btn main" href="{{ url('/') }}">Go to the start page</a></main></body></html>

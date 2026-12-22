@@ -1,0 +1,2 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found</title><link rel="stylesheet" href="{{ asset('css/app.css') }}"></head>
+<body><main class="page oops"><h1>Page not found</h1><p class="lead">It may have been deleted, or you may not have access to it.</p><a class="btn main" href="{{ url('/') }}">Go to the start page</a></main></body></html>
