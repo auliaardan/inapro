@@ -7,18 +7,37 @@ It needs PHP 8.3 or newer and runs on ordinary shared hosting. There is no build
 
 ## Put the demo on Hostinger
 
-You need `inapro-demo.zip`. Build it with `./scripts/package-demo.sh`, which also prints the demo password. No database setup is needed.
+You need `inapro-demo.zip`. Build it with `./scripts/package-demo.sh`, which also prints the demo password. This is only for the first installation; after that, see [Automatic updates](#automatic-updates). No database setup is needed.
 
 1. In hPanel, add a website: an empty PHP/HTML site on a free temporary domain. Use a new site, not an existing one.
 2. Set that site's PHP version to 8.3 or newer and check that SSL is active.
 3. In File Manager, open the site's folder, the one that **contains** `public_html`. Upload the zip there and extract it there.
 4. You should now see `public_html` and `inapro-app` side by side. If `inapro-app` is inside `public_html`, move it out: it holds the database and keys.
-5. Delete Hostinger's placeholder page (`default.php` or `index.html`) from `public_html`.
+5. Delete the uploaded zip: it holds a secret key. Also delete Hostinger's placeholder page (`default.php` or `index.html`) from `public_html`.
 6. Open the site and sign in as `admin@demo.test`, `clinician@demo.test` or `researcher@demo.test`.
 
-Share the clinician and researcher accounts with visitors, and keep the admin one. To reset the demo, extract the zip again and overwrite.
+Share the clinician and researcher accounts with visitors, and keep the admin one. To reset the demo, see below.
 
 If you see "Something went wrong", read the newest file in `inapro-app/storage/logs`. The usual cause is the PHP version.
+
+## Automatic updates
+
+Every change to `webapp/` that reaches `main` is tested by GitHub Actions and then put live on Hostinger (`.github/workflows/webapp.yml`). The site's `.env`, database and `storage/` are kept. If the update fails on the server, the previous code and SQLite database are put back. With MySQL only the code is put back, so take a backup first.
+
+One-time setup: turn on SSH in hPanel, create a key with `ssh-keygen -t ed25519 -f inapro_deploy` (no passphrase), add the `.pub` file's text under SSH keys in hPanel, and add these in GitHub under Settings > Secrets and variables > Actions:
+
+| Secret | Value |
+|---|---|
+| `HOSTINGER_HOST` | IP on hPanel's SSH page |
+| `HOSTINGER_USER` | Username on that page |
+| `HOSTINGER_FINGERPRINT` | ED25519 host key fingerprint on that page, with `SHA256:` |
+| `HOSTINGER_DOMAIN` | The site's folder name under `domains/`, such as `example.hostingersite.com`. Update it if the site gets another domain |
+| `HOSTINGER_SSH_KEY` | All of the private key file `inapro_deploy` |
+| `DEMO_PASSWORD` | Password for the demo accounts, at least 12 characters. Used only by a reset |
+
+**To reset the demo:** Actions > Webapp > Run workflow, on `main`, with the reset box ticked. This wipes its data and uploads, makes a new `APP_KEY` and sets the password from `DEMO_PASSWORD`. It refuses to run unless `DEMO_MODE=true`.
+
+**To undo a change:** revert it on GitHub; that deploys the earlier code. Database changes are not reversed.
 
 ## Who can do what
 

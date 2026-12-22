@@ -1,0 +1,60 @@
+# Tests webapp/ on every pull request and puts main live on Hostinger when the tests pass.
+# Setup and the list of secrets: webapp/README.md
+name: Webapp
+
+on:
+  pull_request:
+    paths: ['webapp/**', '.github/workflows/webapp.yml']
+  push:
+    branches: [main]
+    paths: ['webapp/**', '.github/workflows/webapp.yml']
+  workflow_dispatch:
+    inputs:
+      reset_demo:
+        description: 'Also reset the demo: wipes its data, new key, password from DEMO_PASSWORD'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04 # comes with PHP 8.3 and Composer
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - run: composer install --no-interaction --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency:
+      group: hostinger
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - run: ./scripts/build.sh "$RUNNER_TEMP/release"
+      - run: ./scripts/deploy.sh "$RUNNER_TEMP/release"
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+          HOSTINGER_FINGERPRINT: ${{ secrets.HOSTINGER_FINGERPRINT }}
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOSTINGER_DOMAIN: ${{ secrets.HOSTINGER_DOMAIN }}
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          RESET_DEMO: ${{ inputs.reset_demo }}
