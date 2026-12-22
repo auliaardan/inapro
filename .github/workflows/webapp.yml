@@ -18,6 +18,9 @@ on:
 permissions:
   contents: read
 
+env:
+  XDEBUG_MODE: 'off' # the runner's Xdebug breaks PHP's own date exceptions, and Hostinger does not use it
+
 jobs:
   test:
     runs-on: ubuntu-24.04 # comes with PHP 8.3 and Composer
