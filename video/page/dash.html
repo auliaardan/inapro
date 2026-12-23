@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><head>
+
+
+<title>Dashboard | INAPRO</title>
+
+
+
+
+<style>@font-face{font-family:Jakarta;src:url(/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--ink:#14183b;--soft:#565b7c;--line:#dcdfea;--blue:#1f3fc4;--deep:#152a86;--sky:#a9d8ff;--pink:#ff86ab;--wash:#eaf5ff;--bad:#b3123f;--s1:#2f55e0;--s2:#e0457b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Jakarta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,pre,fieldset{margin:0;padding:0}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.12;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+a{color:var(--blue);text-underline-offset:3px}
+img{max-width:100%}
+small,.quiet{font-size:14px;color:var(--soft)}
+.lead{color:var(--soft);max-width:68ch;margin-top:6px}
+.page>h1+.lead{margin-top:-20px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.demo{background:var(--pink);color:var(--ink);text-align:center;font-weight:650;font-size:14px;padding:6px 16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1.5px solid #b9c0db;border-radius:8px;background:#fff;color:var(--ink);font:600 15px/1.2 Jakarta,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn.main:hover{background:var(--deep)}
+.btn.danger{color:var(--bad);border-color:#e3a9b9}.btn.danger:hover{background:var(--bad);color:#fff}
+.btn.big{min-height:52px;padding:0 28px;font-size:17px}
+.btn[aria-busy]{opacity:.6;pointer-events:none}
+.link{border:0;background:none;padding:10px 0;font:inherit;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.top{background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px 28px;padding:0 max(20px,calc((100vw - 1240px)/2));min-height:64px;position:sticky;top:0;z-index:5}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.top .brand img{outline:1.5px solid #ffffff55;border-radius:7px}
+.top nav{display:flex;flex:1;align-items:center;gap:4px}
+.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:7px}
+.top nav a:hover{background:var(--deep)}.top nav a[aria-current]{background:#fff;color:var(--blue)}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px}.who form{display:contents}
+.menu{display:none}
+.page{max-width:1280px;margin:auto;padding:32px 20px 72px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px}
+section>.head{align-items:center}
+section{display:grid;gap:14px;align-content:start;grid-template-columns:minmax(0,1fr)}
+
+.flash{padding:14px 18px;border-radius:8px;background:var(--wash);max-width:none}
+.flash.ok{background:#1f3fc4;color:#fff;font-weight:600}.flash.bad{background:#ffe6ed}
+.flash ul{padding-left:20px}
+.codes{font:600 18px/1.7 ui-monospace,monospace;background:#fff;padding:12px 16px;border-radius:8px;overflow-x:auto;columns:2 140px}
+.qr{border:1px solid var(--line);border-radius:8px}
+code{overflow-wrap:anywhere}
+.empty{padding:56px 24px;text-align:center;background:var(--wash);border-radius:12px;justify-items:center}
+
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--wash);border-radius:12px}
+.figures.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.figures>div{padding:20px 22px;display:flex;flex-direction:column}
+.figures dt{font-size:14px;font-weight:600}
+.figures dd{font-size:clamp(28px,3.2vw,40px);line-height:1.2;font-weight:750;letter-spacing:-.02em}
+.figures.five dd{font-size:23px;margin:4px 0 2px;letter-spacing:-.01em}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px}.span2{grid-column:span 2}
+.grid>section{border-top:2px solid var(--ink);padding-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.two>section{border-top:2px solid var(--ink);padding-top:14px;justify-items:start}
+
+.bars{width:100%;border-collapse:collapse;table-layout:fixed}
+.bars th{width:44%;text-align:left;font-weight:500;font-size:14px;line-height:1.3;padding:6px 10px 6px 0}
+.bars td{padding:6px 0}.bars td.num{width:48px;font-weight:650;font-size:14px}
+.track{display:block;height:18px}.track i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.track .r1{background:#8fb2f2}.track .r2{background:#6a93ef}.track .r3{background:#2f55e0}.track .r4{background:#152a6e}.track .r5{background:var(--s2)}
+.bars tr:hover{background:var(--wash)}
+.chart{height:300px;position:relative}.chart.short{height:210px}.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text{font:500 13px Jakarta,sans-serif;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:7px 10px;border-radius:6px;max-width:220px;z-index:2;white-space:pre-line}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;font-weight:600}.key i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px;background:var(--s1)}.key .k2{background:var(--s2)}
+
+.scroll{overflow-x:auto}
+.plain,.list{border-collapse:collapse;width:100%;font-size:15px}
+.plain{font-size:14px}.plain th,.plain td{padding:7px 12px 7px 0;border-bottom:1px solid var(--line);text-align:left}
+.list th,.list td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.list thead th,.plain thead th{font-size:14px;font-weight:600;color:var(--soft);border-bottom:2px solid var(--ink);white-space:nowrap}
+.list small{display:block}.list tbody tr:hover{background:var(--wash)}
+.plain .num,.list .num{text-align:right}
+tr.bad{background:#fff1f5}
+.risk{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.risk::before{content:"";width:11px;height:11px;border-radius:50%;background:#8fb2f2;flex:none}
+.risk.intermediate::before{background:#6a93ef}.risk.high::before{background:#2f55e0}.risk.locally_advanced::before{background:#152a6e}.risk.metastatic::before{background:var(--s2)}
+.risk.none{color:var(--soft);font-weight:500}.risk.none::before{background:none;border:1.5px solid var(--soft)}
+.text .risk{white-space:normal}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pager span{margin-right:auto;color:var(--soft)}
+
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #a4abc9;border-radius:8px;background:#fff;color:var(--ink);font:500 16px/1.4 Jakarta,sans-serif}
+textarea{resize:vertical}input:hover,select:hover,textarea:hover{border-color:var(--blue)}
+input[type=radio],input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--blue);margin:2px 0 0}
+[aria-invalid]{border-color:var(--bad);background:#fff6f8}
+label{font-weight:600;font-size:15px}
+.field{display:grid;gap:6px;align-content:start}.field small{line-height:1.4}.error,.req{color:var(--bad)}ul.error{padding-left:18px;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}.wide{grid-column:1/-1}
+.sheet{display:grid;gap:36px}.narrow{max-width:820px}.narrow .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stack{display:grid;gap:18px;width:100%;max-width:420px}
+fieldset{border:0;border-top:2px solid var(--ink);display:grid;gap:14px;padding-top:4px}
+legend{float:left;font-size:19px;font-weight:700;padding:8px 0 0}legend+*{clear:both}
+.sheet>.actions{position:sticky;bottom:0;background:#fff;padding:14px 0;border-top:1px solid var(--line)}
+.choice{display:flex;gap:12px;align-items:start;font-weight:500;max-width:68ch;cursor:pointer}.choice strong{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters label{display:grid;gap:4px;font-size:14px}.filters select{width:auto;max-width:240px}.filters .grow{flex:1 1 260px}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);padding:10px 0;width:fit-content}
+
+.timeline{list-style:none;display:grid}
+.timeline li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 22px;padding:14px 0;border-bottom:1px solid var(--line)}
+.timeline .when{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}.timeline .when a{display:block;width:fit-content;padding:4px 0}
+.timeline li>div{padding-left:18px;border-left:4px solid var(--sky);align-self:start}.timeline .treatment>div{border-color:var(--blue)}.timeline .follow-up>div{border-color:var(--pink)}
+.meta{display:block;font-size:14px;color:var(--soft)}.pre{white-space:pre-line;margin-top:6px;overflow-wrap:anywhere}
+.facts{display:grid}.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.facts dt{color:var(--soft)}.facts dd{overflow-wrap:anywhere}
+.files{list-style:none}.files li{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}.files form{margin-left:auto}
+
+.hero{position:relative;background:var(--blue);color:#fff;min-height:min(78vh,720px);display:grid;overflow:hidden;gap:0;align-content:stretch}
+.kawung{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:relative;align-self:end;background:var(--blue);width:min(660px,100%);padding:36px 44px 48px max(5vw,20px);display:grid;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;font-weight:800}.hero .btn{background:#fff;color:var(--blue);border-color:#fff}.hero .btn:hover{background:var(--sky)}
+.hero p:not(.brand){font-size:18px;max-width:52ch}
+.band{padding:clamp(44px,6vw,84px) max(5vw,20px);gap:32px}.band h2{font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em}
+.band.ink{background:var(--ink);color:#fff}.foot{padding-block:28px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px}.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cols dt{font-weight:700;font-size:19px;padding-bottom:6px}
+.split{display:grid;grid-template-columns:1.2fr 1fr;min-height:calc(100vh - 34px)}
+.art{position:relative;background:var(--blue);overflow:hidden}
+.signin{align-self:center;display:grid;gap:20px;width:min(400px,100%);margin:auto;padding:40px 20px}.signin .brand{color:var(--blue)}
+.oops{padding-top:14vh;justify-items:start}
+
+@media(max-width:1020px){.menu{display:block;margin-left:auto;min-height:44px;padding:0 14px;border:1.5px solid #ffffff88;border-radius:8px;background:none;color:#fff;font:600 15px Jakarta,sans-serif}
+.top{flex-wrap:wrap}.top nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding-bottom:12px}.top nav.open{display:flex}.who{margin:0;justify-content:space-between}
+.grid{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}.figures.five{grid-template-columns:repeat(3,minmax(0,1fr))}.cols,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.page{padding:22px 16px 56px}.figures,.figures.five,.two,.narrow .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.fields,.narrow .fields,.cols,.cols.three,.split{grid-template-columns:minmax(0,1fr)}.figures>div{padding:14px 16px}
+.art{height:150px}.split{min-height:0}.hero{min-height:88vh}.hero-text{padding:28px 20px 36px}
+.filters label{flex:1 1 140px}.filters select{width:100%;max-width:none}.timeline li{grid-template-columns:minmax(0,1fr)}.timeline .when{display:flex;gap:16px;align-items:center}
+.cards thead{display:none}.cards tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.cards td{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left!important}.cards td::before{content:attr(data-l);color:var(--soft);font-size:14px}.cards td:empty{display:none}.cards td>*{grid-column:2}.cards td>small{margin-top:0}}
+@media print{.top,.actions,.filters,.btn,.demo{display:none}}
+
+.demo,.top,.skip{display:none!important}html{overflow:hidden}.page{padding-top:24px}input::-webkit-calendar-picker-indicator{opacity:.6}</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="demo">Demo with fictional patients. Do not enter real patient data.</p>
+<header class="top">
+  <a class="brand" href="http://127.0.0.1:8000/dashboard"><img src="http://127.0.0.1:8000/favicon.svg" alt="" width="28" height="28">INAPRO</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-menu="">Menu</button>
+  <nav id="nav" aria-label="Main">
+          <a href="http://127.0.0.1:8000/dashboard" aria-current="page">Dashboard</a>          <a href="http://127.0.0.1:8000/patients">Patients</a>          <a href="http://127.0.0.1:8000/import">Import</a>          <a href="http://127.0.0.1:8000/export">Export</a>                                      <span class="who">
+      <a href="http://127.0.0.1:8000/account">Demo Clinician</a>
+      <form method="post" action="http://127.0.0.1:8000/logout"><button class="link">Sign out</button></form>
+    </span>
+  </nav>
+</header>
+<main id="main" class="page">
+                                  <div class="head">
+  <div><h1>112 patients at RS Contoh Jakarta</h1>
+  <p class="lead">19 diagnosed in the last 12 months.</p></div>
+  <form class="filters" method="get">
+            <label>Diagnosed from<select name="from" data-submit=""><option value="">Any year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option></select></label>
+        <label>to<select name="to" data-submit=""><option value="">Any year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option></select></label>
+        <noscript><button class="btn">Apply</button></noscript>
+  </form>
+</div>
+<dl class="figures">
+  <div><dt>Metastatic at diagnosis</dt><dd>31%</dd><small>of 96 with a known M stage</small></div>
+  <div><dt>Median PSA at diagnosis</dt><dd>17.1</dd><small>ng/mL</small></div>
+  <div><dt>Complete core records</dt><dd>62%</dd><small><a href="http://127.0.0.1:8000/patients?show=incomplete">See incomplete records</a></small></div>
+  <div><dt>Follow-up overdue</dt><dd>8</dd><small>no contact for over 12 months</small></div>
+</dl>
+<div class="grid">
+  <section class="span2"><h2>Overall survival from diagnosis</h2>
+        <p class="key"><span><i class="k1"></i>Non-metastatic (72)</span><span><i class="k2"></i>Metastatic (30)</span></p>
+    <div class="chart" data-chart="survival" data-values="[{&quot;name&quot;:&quot;Non-metastatic&quot;,&quot;n&quot;:72,&quot;until&quot;:51.75,&quot;steps&quot;:[{&quot;t&quot;:0,&quot;s&quot;:1,&quot;n&quot;:72},{&quot;t&quot;:1.31,&quot;s&quot;:0.9855072463768116,&quot;n&quot;:69},{&quot;t&quot;:3.25,&quot;s&quot;:0.970108695652174,&quot;n&quot;:64},{&quot;t&quot;:5.98,&quot;s&quot;:0.9536661753868829,&quot;n&quot;:59},{&quot;t&quot;:6.8,&quot;s&quot;:0.9372236551215918,&quot;n&quot;:58},{&quot;t&quot;:20.14,&quot;s&quot;:0.9163964627855564,&quot;n&quot;:45},{&quot;t&quot;:24.38,&quot;s&quot;:0.8928991175859268,&quot;n&quot;:39},{&quot;t&quot;:24.77,&quot;s&quot;:0.868096364319651,&quot;n&quot;:36},{&quot;t&quot;:32.49,&quot;s&quot;:0.8319256824729989,&quot;n&quot;:24},{&quot;t&quot;:33.91,&quot;s&quot;:0.7941108787242263,&quot;n&quot;:22}],&quot;at_risk&quot;:[72,51,39,19,12,0]},{&quot;name&quot;:&quot;Metastatic&quot;,&quot;n&quot;:30,&quot;until&quot;:29.14,&quot;steps&quot;:[{&quot;t&quot;:0,&quot;s&quot;:1,&quot;n&quot;:30},{&quot;t&quot;:0.13,&quot;s&quot;:0.9666666666666667,&quot;n&quot;:30},{&quot;t&quot;:8.54,&quot;s&quot;:0.9246376811594204,&quot;n&quot;:23},{&quot;t&quot;:9.53,&quot;s&quot;:0.882608695652174,&quot;n&quot;:22},{&quot;t&quot;:10.45,&quot;s&quot;:0.8361556064073228,&quot;n&quot;:19},{&quot;t&quot;:11.43,&quot;s&quot;:0.7897025171624715,&quot;n&quot;:18},{&quot;t&quot;:12.42,&quot;s&quot;:0.7432494279176203,&quot;n&quot;:17},{&quot;t&quot;:12.81,&quot;s&quot;:0.696796338672769,&quot;n&quot;:16},{&quot;t&quot;:18.14,&quot;s&quot;:0.6334512169752445,&quot;n&quot;:11},{&quot;t&quot;:23.85,&quot;s&quot;:0.5630677484224396,&quot;n&quot;:9},{&quot;t&quot;:29.14,&quot;s&quot;:0.45045419873795167,&quot;n&quot;:5}],&quot;at_risk&quot;:[30,17,8,3,0,0]}]" role="img" aria-label="Kaplan-Meier survival curves. The table below has the numbers."><svg viewBox="0 0 508 300"><line x1="46" x2="494" y1="270" y2="270" stroke="#dcdfea"></line><text x="38" y="274" text-anchor="end">0%</text><line x1="46" x2="494" y1="206" y2="206" stroke="#dcdfea"></line><text x="38" y="210" text-anchor="end">25%</text><line x1="46" x2="494" y1="142" y2="142" stroke="#dcdfea"></line><text x="38" y="146" text-anchor="end">50%</text><line x1="46" x2="494" y1="78" y2="78" stroke="#dcdfea"></line><text x="38" y="82" text-anchor="end">75%</text><line x1="46" x2="494" y1="14" y2="14" stroke="#dcdfea"></line><text x="38" y="18" text-anchor="end">100%</text><text x="46" y="292" text-anchor="middle">0</text><text x="135.60000000000002" y="292" text-anchor="middle">12</text><text x="225.20000000000002" y="292" text-anchor="middle">24</text><text x="314.8" y="292" text-anchor="middle">36</text><text x="404.40000000000003" y="292" text-anchor="middle">48</text><text x="494" y="292" text-anchor="end">60 months</text><path d="M46 14H55.781333333333336V17.71014492753622H70.26666666666667V21.65217391304347H90.65066666666667V25.861459100957973H96.77333333333334V30.070744288872504H196.37866666666667V35.402505526897556H228.03733333333332V41.41782589800275H230.94933333333333V47.76733073416935H288.592V57.02702528691228H299.19466666666665V66.70761504659808H432.40000000000003" fill="none" stroke="#2f55e0" stroke-width="2" stroke-linejoin="round"></path><path d="M46 14H46.970666666666666V22.53333333333333H109.76533333333333V33.29275362318839H117.15733333333333V44.05217391304345H124.02666666666667V55.94416475972537H131.344V67.83615560640729H138.736V79.72814645308921H141.648V91.62013729977113H181.44533333333334V107.8364884543374H224.08V125.85465640385547H263.57866666666666V154.68372512308437H263.57866666666666" fill="none" stroke="#e0457b" stroke-width="2" stroke-linejoin="round"></path><line y1="14" y2="270" stroke="#565b7c" visibility="hidden"></line></svg></div>
+    <div class="scroll"><table class="plain"><thead><tr><th>Still followed at</th><th class="num">0 mo</th><th class="num">12 mo</th><th class="num">24 mo</th><th class="num">36 mo</th><th class="num">48 mo</th><th class="num">60 mo</th></tr></thead>
+    <tbody><tr><th scope="row">Non-metastatic</th><td class="num">72</td><td class="num">51</td><td class="num">39</td><td class="num">19</td><td class="num">12</td><td class="num">0</td></tr><tr><th scope="row">Metastatic</th><td class="num">30</td><td class="num">17</td><td class="num">8</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
+    <p class="quiet">Kaplan-Meier estimate, unadjusted. Curves stop when fewer than five patients remain.</p>
+      </section>
+  <section><h2>Risk group at diagnosis</h2><table class="bars"><tbody>
+<tr><th scope="row">Low</th><td><span class="track"><i class="r1" style="width:56.7%"></i></span></td><td class="num">17</td></tr>
+<tr><th scope="row">Intermediate</th><td><span class="track"><i class="r2" style="width:90%"></i></span></td><td class="num">27</td></tr>
+<tr><th scope="row">High</th><td><span class="track"><i class="r3" style="width:50%"></i></span></td><td class="num">15</td></tr>
+<tr><th scope="row">Locally advanced</th><td><span class="track"><i class="r4" style="width:43.3%"></i></span></td><td class="num">13</td></tr>
+<tr><th scope="row">Metastatic</th><td><span class="track"><i class="r5" style="width:100%"></i></span></td><td class="num">30</td></tr>
+</tbody></table>
+    <p class="quiet">10 not classified because PSA, Gleason or T stage is missing.</p></section>
+  <section class="span2"><h2>New diagnoses by quarter</h2>
+    <div class="chart short" data-chart="columns" data-values="[{&quot;label&quot;:&quot;Q1 2024&quot;,&quot;value&quot;:8},{&quot;label&quot;:&quot;Q2 2024&quot;,&quot;value&quot;:5},{&quot;label&quot;:&quot;Q3 2024&quot;,&quot;value&quot;:6},{&quot;label&quot;:&quot;Q4 2024&quot;,&quot;value&quot;:2},{&quot;label&quot;:&quot;Q1 2025&quot;,&quot;value&quot;:10},{&quot;label&quot;:&quot;Q2 2025&quot;,&quot;value&quot;:2},{&quot;label&quot;:&quot;Q3 2025&quot;,&quot;value&quot;:5},{&quot;label&quot;:&quot;Q4 2025&quot;,&quot;value&quot;:5},{&quot;label&quot;:&quot;Q1 2026&quot;,&quot;value&quot;:5},{&quot;label&quot;:&quot;Q2 2026&quot;,&quot;value&quot;:4},{&quot;label&quot;:&quot;Q3 2026&quot;,&quot;value&quot;:6},{&quot;label&quot;:&quot;Q4 2026&quot;,&quot;value&quot;:4}]" role="img" aria-label="New diagnoses per quarter. The table below has the numbers."><svg viewBox="0 0 508 210"><line x1="34" x2="494" y1="180" y2="180" stroke="#dcdfea"></line><text x="26" y="184" text-anchor="end">0</text><line x1="34" x2="494" y1="146.8" y2="146.8" stroke="#dcdfea"></line><text x="26" y="150.8" text-anchor="end">2</text><line x1="34" x2="494" y1="113.6" y2="113.6" stroke="#dcdfea"></line><text x="26" y="117.6" text-anchor="end">4</text><line x1="34" x2="494" y1="80.4" y2="80.4" stroke="#dcdfea"></line><text x="26" y="84.4" text-anchor="end">6</text><line x1="34" x2="494" y1="47.19999999999999" y2="47.19999999999999" stroke="#dcdfea"></line><text x="26" y="51.19999999999999" text-anchor="end">8</text><line x1="34" x2="494" y1="14" y2="14" stroke="#dcdfea"></line><text x="26" y="18" text-anchor="end">10</text><path d="M41.16666666666667 180v-128.8q0 -4 4 -4h16q4 0 4 4v128.8z" fill="#2f55e0"></path><path d="M79.50000000000001 180v-79q0 -4 4 -4h16q4 0 4 4v79z" fill="#2f55e0"></path><text x="91.50000000000001" y="202" text-anchor="middle">Q2 2024</text><path d="M117.83333333333334 180v-95.6q0 -4 4 -4h16q4 0 4 4v95.6z" fill="#2f55e0"></path><path d="M156.16666666666666 180v-29.19999999999999q0 -4 4 -4h16q4 0 4 4v29.19999999999999z" fill="#2f55e0"></path><text x="168.16666666666666" y="202" text-anchor="middle">Q4 2024</text><path d="M194.5 180v-162q0 -4 4 -4h16q4 0 4 4v162z" fill="#2f55e0"></path><path d="M232.83333333333334 180v-29.19999999999999q0 -4 4 -4h16q4 0 4 4v29.19999999999999z" fill="#2f55e0"></path><text x="244.83333333333334" y="202" text-anchor="middle">Q2 2025</text><path d="M271.1666666666667 180v-79q0 -4 4 -4h16q4 0 4 4v79z" fill="#2f55e0"></path><path d="M309.50000000000006 180v-79q0 -4 4 -4h16q4 0 4 4v79z" fill="#2f55e0"></path><text x="321.50000000000006" y="202" text-anchor="middle">Q4 2025</text><path d="M347.83333333333337 180v-79q0 -4 4 -4h16q4 0 4 4v79z" fill="#2f55e0"></path><path d="M386.1666666666667 180v-62.400000000000006q0 -4 4 -4h16q4 0 4 4v62.400000000000006z" fill="#2f55e0"></path><text x="398.1666666666667" y="202" text-anchor="middle">Q2 2026</text><path d="M424.50000000000006 180v-95.6q0 -4 4 -4h16q4 0 4 4v95.6z" fill="#2f55e0"></path><path d="M462.83333333333337 180v-62.400000000000006q0 -4 4 -4h16q4 0 4 4v62.400000000000006z" fill="#2f55e0"></path><text x="474.83333333333337" y="202" text-anchor="middle">Q4 2026</text></svg></div>
+    <details><summary>Show as a table</summary><div class="scroll"><table class="plain"><tbody><tr><th scope="row">Q1 2024</th><td class="num">8</td></tr><tr><th scope="row">Q2 2024</th><td class="num">5</td></tr><tr><th scope="row">Q3 2024</th><td class="num">6</td></tr><tr><th scope="row">Q4 2024</th><td class="num">2</td></tr><tr><th scope="row">Q1 2025</th><td class="num">10</td></tr><tr><th scope="row">Q2 2025</th><td class="num">2</td></tr><tr><th scope="row">Q3 2025</th><td class="num">5</td></tr><tr><th scope="row">Q4 2025</th><td class="num">5</td></tr><tr><th scope="row">Q1 2026</th><td class="num">5</td></tr><tr><th scope="row">Q2 2026</th><td class="num">4</td></tr><tr><th scope="row">Q3 2026</th><td class="num">6</td></tr><tr><th scope="row">Q4 2026</th><td class="num">4</td></tr></tbody></table></div></details></section>
+  <section><h2>ISUP grade</h2><table class="bars"><tbody>
+<tr><th scope="row">Grade 1 (3+3)</th><td><span class="track"><i style="width:100%"></i></span></td><td class="num">27</td></tr>
+<tr><th scope="row">Grade 2 (3+4)</th><td><span class="track"><i style="width:74.1%"></i></span></td><td class="num">20</td></tr>
+<tr><th scope="row">Grade 3 (4+3)</th><td><span class="track"><i style="width:85.2%"></i></span></td><td class="num">23</td></tr>
+<tr><th scope="row">Grade 4 (sum 8)</th><td><span class="track"><i style="width:88.9%"></i></span></td><td class="num">24</td></tr>
+<tr><th scope="row">Grade 5 (sum 9-10)</th><td><span class="track"><i style="width:63%"></i></span></td><td class="num">17</td></tr>
+</tbody></table>
+</section>
+  <section><h2>First treatment</h2><table class="bars"><tbody>
+<tr><th scope="row">Radical prostatectomy</th><td><span class="track"><i style="width:100%"></i></span></td><td class="num">29</td></tr>
+<tr><th scope="row">External beam radiotherapy</th><td><span class="track"><i style="width:89.7%"></i></span></td><td class="num">26</td></tr>
+<tr><th scope="row">Androgen deprivation (LHRH)</th><td><span class="track"><i style="width:69%"></i></span></td><td class="num">20</td></tr>
+<tr><th scope="row">Bilateral orchiectomy</th><td><span class="track"><i style="width:51.7%"></i></span></td><td class="num">15</td></tr>
+<tr><th scope="row">Active surveillance</th><td><span class="track"><i style="width:48.3%"></i></span></td><td class="num">14</td></tr>
+</tbody></table>
+</section>
+  <section><h2>PSA at diagnosis, ng/mL</h2><table class="bars"><tbody>
+<tr><th scope="row">Under 4</th><td><span class="track"><i style="width:2.9%"></i></span></td><td class="num">1</td></tr>
+<tr><th scope="row">4 to 9.9</th><td><span class="track"><i style="width:100%"></i></span></td><td class="num">35</td></tr>
+<tr><th scope="row">10 to 19.9</th><td><span class="track"><i style="width:62.9%"></i></span></td><td class="num">22</td></tr>
+<tr><th scope="row">20 to 99.9</th><td><span class="track"><i style="width:80%"></i></span></td><td class="num">28</td></tr>
+<tr><th scope="row">100 or more</th><td><span class="track"><i style="width:57.1%"></i></span></td><td class="num">20</td></tr>
+</tbody></table>
+</section>
+  <section><h2>Missing data</h2><table class="bars"><tbody>
+<tr><th scope="row">Consent</th><td><span class="track"><i style="width:14%"></i></span></td><td class="num">14%</td></tr>
+<tr><th scope="row">M stage</th><td><span class="track"><i style="width:10%"></i></span></td><td class="num">10%</td></tr>
+<tr><th scope="row">Any treatment</th><td><span class="track"><i style="width:7%"></i></span></td><td class="num">7%</td></tr>
+<tr><th scope="row">PSA at diagnosis</th><td><span class="track"><i style="width:5%"></i></span></td><td class="num">5%</td></tr>
+<tr><th scope="row">T stage</th><td><span class="track"><i style="width:5%"></i></span></td><td class="num">5%</td></tr>
+<tr><th scope="row">N stage</th><td><span class="track"><i style="width:4%"></i></span></td><td class="num">4%</td></tr>
+<tr><th scope="row">Gleason score</th><td><span class="track"><i style="width:1%"></i></span></td><td class="num">1%</td></tr>
+<tr><th scope="row">Diagnosis date</th><td><span class="track"><i style="width:0%"></i></span></td><td class="num">0%</td></tr>
+</tbody></table>
+</section>
+</div>
+<section><h2>Longest without contact</h2>
+<div class="scroll"><table class="list"><thead><tr><th>Patient</th><th>Risk group</th><th>Last contact</th></tr></thead><tbody>
+<tr><td><a href="http://127.0.0.1:8000/patients/INA-00058">Teguh Rekayasa</a></td><td><span class="risk high">High</span></td><td>21 Sep 2022</td></tr><tr><td><a href="http://127.0.0.1:8000/patients/INA-00249">Kusno Misalnya</a></td><td><span class="risk none">Not classified</span></td><td>9 Feb 2023</td></tr><tr><td><a href="http://127.0.0.1:8000/patients/INA-00020">Nanang Simulasi</a></td><td><span class="risk low">Low</span></td><td>12 Jun 2024</td></tr><tr><td><a href="http://127.0.0.1:8000/patients/INA-00234">Teguh Fiktifianto</a></td><td><span class="risk low">Low</span></td><td>19 Jun 2024</td></tr><tr><td><a href="http://127.0.0.1:8000/patients/INA-00158">Slamet Karangan</a></td><td><span class="risk intermediate">Intermediate</span></td><td>30 Oct 2024</td></tr><tr><td><a href="http://127.0.0.1:8000/patients/INA-00115">Cahyo Simulasi</a></td><td><span class="risk low">Low</span></td><td>1 Apr 2025</td></tr></tbody></table></div>
+<p><a href="http://127.0.0.1:8000/patients?show=overdue">See all 8 overdue patients</a></p></section>
+</main>
+
+
+</body></html>
